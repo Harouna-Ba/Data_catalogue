@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Toolbar Demo</title>
+    <style>
+      body{font-family: Arial, Helvetica, sans-serif;margin:0;padding:0;background:#f6f8fa}
+      .menubar{display:flex;gap:12px;padding:8px 12px;background:#fff;border-bottom:1px solid #e2e8f0;align-items:center}
+      .menu-item{padding:6px 10px;border-radius:4px;cursor:pointer;color:#111}
+      .menu-item:hover{background:#f0f4f8}
+      .toolbar{display:flex;gap:8px;padding:10px;background:#fff;border-bottom:1px solid #e2e8f0;align-items:center;flex-wrap:wrap}
+      .group{display:flex;gap:6px;align-items:center}
+      select,input[type="text"]{padding:6px;border:1px solid #cbd5e1;border-radius:4px}
+      button{padding:6px 8px;border:1px solid #cbd5e1;border-radius:4px;background:#fff;cursor:pointer}
+      button:hover{background:#f0f4f8}
+      .icon-btn{width:34px;height:34px;display:inline-flex;justify-content:center;align-items:center}
+      .colors{display:flex;gap:6px}
+      .color-swatch{width:18px;height:18px;border-radius:2px;border:1px solid #cbd5e1;cursor:pointer}
+      .search{flex:1;min-width:200px}
+      .view-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+      .content{padding:16px}
+      .sheet{background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:12px;min-height:200px}
+      .saved-list{position:absolute;background:#fff;border:1px solid #cbd5e1;padding:8px;border-radius:6px;box-shadow:0 6px 18px rgba(15,23,42,0.08);display:none}
+      .saved-list button{display:block;width:100%;text-align:left}
+    </style>
+  </head>
+  <body>
+    <div class="menubar" role="menubar">
+      <div class="menu-item">Fichier</div>
+      <div class="menu-item">Accueil</div>
+      <div class="menu-item">Insertion</div>
+      <div class="menu-item">Données</div>
+    </div>
+
+    <div class="toolbar" aria-label="Barre d'outils principale">
+      <div class="group">
+        <button class="icon-btn" id="cut">✂</button>
+        <button class="icon-btn" id="copy">📋</button>
+        <button class="icon-btn" id="paste">📥</button>
+      </div>
+
+      <div class="group">
+        <select id="fontSelect"><option value="Arial">Arial</option><option value="Calibri">Calibri</option><option value="Times New Roman">Times New Roman</option></select>
+        <select id="sizeSelect"><option>11</option><option>12</option><option>14</option><option>16</option><option>18</option></select>
+        <button id="bold" title="Gras">B</button>
+        <button id="italic" title="Italique">I</button>
+        <button id="underline" title="Souligné">U</button>
+      </div>
+
+      <div class="group">
+        <div class="colors">
+          <div class="color-swatch" data-color="#000000" style="background:#000"></div>
+          <div class="color-swatch" data-color="#e11d48" style="background:#e11d48"></div>
+          <div class="color-swatch" data-color="#f59e0b" style="background:#f59e0b"></div>
+          <div class="color-swatch" data-color="#10b981" style="background:#10b981"></div>
+        </div>
+      </div>
+
+      <div class="group search">
+        <input type="text" id="searchInput" placeholder="Recherche dans les données..." />
+      </div>
+
+      <div class="group">
+        <label for="viewSelect">Vue :</label>
+        <select id="viewSelect"><option>Excel</option><option>Grille</option></select>
+      </div>
+
+      <div class="view-actions">
+        <button id="saveView">Enregistrer la vue</button>
+        <div style="position:relative">
+          <button id="savedViewsBtn">Vues enregistrées ▾</button>
+          <div id="savedList" class="saved-list" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="sheet" id="sheet" contenteditable="true">Tapez ou collez vos données ici. Sélectionnez du texte, changez la police, taille, style, couleur, puis utilisez "Enregistrer la vue" pour sauvegarder l'état.</div>
+    </div>
+
+    <script src="/toolbar.js"></script>
+  </body>
+</html>

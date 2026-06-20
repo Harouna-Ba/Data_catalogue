@@ -1,0 +1,16 @@
+NCLIENT,nom_entreprise,secteur,gestionnaire,email,compte_id,telephone_mobile
+S39841,Sénégal Industries,Énergie,Mohamed Ka,mouhamed.ka@gmail.com,CPT5398411,768270972
+S39841,Sénégal Industries,Énergie,Mohamed Ka,mouhamed.ka@gmail.com,CPT5398411,768270972
+S40521,Énergie Plus SARL,Énergie,Aminata Diallo,aminata.d@email.com,CPT4052105,776543210
+S40522,Secteur Alternatif,Alternatif,Jean Martin,jean.martin@email.com,CPT4052206,778901234
+S40523,Commerce Direct,Commerce,Marie Dubois,marie.dubois@email.com,CPT4052307,779876543
+S40524,Tech Solutions,IT,Pierre Legrand,pierre.legrand@email.com,CPT4052408,781234567
+S40525,Industrie Lourde,Industrie,Sophie Bernard,sophie.bernard@email.com,CPT4052509,782345678
+S40526,Agriculture Moderne,Agriculture,Luc Fournier,luc.fournier@email.com,CPT4052610,783456789
+S40527,Services Financiers,Finance,Isabelle Moreau,isabelle.moreau@email.com,CPT4052711,784567890
+S40528,Distribution Retail,Retail,Thomas Leclerc,thomas.leclerc@email.com,CPT4052812,785678901
+S40529,Télécommunications,Telecom,Christine Roux,christine.roux@email.com,CPT4052913,786789012
+S40530,Transport Logistique,Transport,Victor Durand,victor.durand@email.com,CPT4053014,787890123
+S40531,Construction BTP,Construction,Nathalie Girard,nathalie.girard@email.com,CPT4053115,788901234
+S40532,Immobilier Premium,Immobilier,Robert Blanc,robert.blanc@email.com,CPT4053216,789012345
+S40533,Santé Pharmaceutique,Santé,Francoise Mercier,francoise.mercier@email.com,CPT4053317,790123456

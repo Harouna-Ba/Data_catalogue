@@ -1,0 +1,7 @@
+project_id = "klxdnngozntdwvdeffxb"
+
+[functions.db-proxy]
+verify_jwt = false
+
+[functions.pipeline-alert]
+verify_jwt = false

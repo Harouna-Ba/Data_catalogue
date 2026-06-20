@@ -1,0 +1,11 @@
+NClient,Nom Entreprise,Secteur,Gestionnaire,Email,Compte Id
+1001,Acme Corp,Technologie,Jean Dupont,jean@acme.com,ACC001
+1002,Global Solutions,Services,Marie Martin,marie@global.com,ACC002
+1003,Tech Innovations,Informatique,Pierre Bernard,pierre@tech.com,ACC003
+1004,Finance Plus,Finance,Sophie Leclerc,sophie@finance.com,ACC004
+1005,Manufacturing Co,Industrie,Luc Moreau,luc@mfg.com,ACC005
+1006,Retail Shops,Commerce,Anne Petit,anne@retail.com,ACC006
+1007,Healthcare Ltd,Santé,René Gérard,rene@health.com,ACC007
+1008,Education Hub,Education,Claire Benoit,claire@edu.com,ACC008
+1009,Transport Inc,Logistique,Marc Fontaine,marc@transport.com,ACC009
+1010,Energy Group,Énergie,Isabelle Leconte,isabelle@energy.com,ACC010

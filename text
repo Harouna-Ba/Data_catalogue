@@ -1,0 +1,29 @@
+Data Maniip devra avoir accès aux de données des base de données ou import au choix ou des données catalogues s'il vous plaît
+
+
+
+IzaSyC2KZZ4_ohtsJsoSGEALb4nVcvpKMsLPO8
+
+
+
+Dans la partie pipeline les schemas des sources de connexion doivent etre reél et avec objectif de la collecte de sources, python, sql ou spark avec un export qui exporte carrément les element demandés.
+Inspire toi des graphes lineage avancé de dbt lineage trés complet et flexible
+si un notebook est pris comme source ces resultant seront imprimé en csv pour fourni l'autre etape pour etude dont le fixhier aura le meme nom que le notebook sans rien ajouter.
+Je dis dans pipeline les choses doivent etre reel sans fake ou staitique traitement, on pourra modifier le nom dun pipeline. enlever les parties connexion et statut pyodide.
+J'attends de vous des choses des nouvelles génération que le client aura besoin à main facile d'utilisation
+
+
+
+
+
+Bonjour, jespere que ma demande sera exaucé.
+Dans catalogue, quand l'utilisateur creer un projet, il a la possibilité d'import sa base de données dans le dossier metadata avec la structure parfaite d'une base de données comme dans mysql ou postgresql(voir capture) avec toutes les fonctionnalités y comprises.
+Lobjectif c'est de faire dans le cataloque une analyse parfaite et dans lineage tenir de la relation de chaque tables avec les autres tables, mené une liaison intelligente sans changer la logique existante et faire un model de liaison
+
+
+
+
+Voila ce dont jai besoin, pour que la fenetre ne met exactement sur la postiion au moment de vouloiir creer un dosser ou fcher, sil te plaiit ne change pas la logique existant
+
+
+7 442 97 87

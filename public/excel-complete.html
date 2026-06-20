@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Clone Complet - Handsontable</title>
+    
+    <!-- Handsontable CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/handsontable@latest/dist/handsontable.full.min.css">
+    
+    <!-- Chart.js pour les graphiques -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Menu Bar */
+        .menu-bar {
+            background: #f0f0f0;
+            border-bottom: 1px solid #d0d0d0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-item {
+            padding: 8px 16px;
+            cursor: pointer;
+            user-select: none;
+            font-size: 13px;
+            position: relative;
+        }
+
+        .menu-item:hover {
+            background: #e0e0e0;
+        }
+
+        .menu-item.active {
+            background: #0078d4;
+            color: white;
+        }
+
+        .submenu {
+            position: absolute;
+            background: white;
+            border: 1px solid #ccc;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            display: none;
+            top: 100%;
+            left: 0;
+            z-index: 1000;
+            min-width: 200px;
+        }
+
+        .submenu.show {
+            display: block;
+        }
+
+        .submenu-item {
+            padding: 8px 12px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 12px;
+        }
+
+        .submenu-item:hover {
+            background: #f0f0f0;
+        }
+
+        .submenu-item.separator {
+            border-bottom: 1px solid #ccc;
+            padding: 2px;
+            cursor: default;
+        }
+
+        .submenu-item.separator:hover {
+            background: white;
+        }
+
+        /* Toolbar */
+        .toolbar {
+            background: #fff;
+            border-bottom: 1px solid #d0d0d0;
+            padding: 8px;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+            overflow-y: auto;
+            max-height: 100px;
+        }
+
+        .toolbar-group {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+            border-right: 1px solid #e0e0e0;
+            padding-right: 8px;
+        }
+
+        .toolbar-group:last-child {
+            border-right: none;
+        }
+
+        .toolbar-btn {
+            padding: 6px 10px;
+            border: 1px solid #d0d0d0;
+            background: #fff;
+            cursor: pointer;
+            border-radius: 2px;
+            font-size: 12px;
+            min-width: 30px;
+            text-align: center;
+            transition: background 0.2s;
+        }
+
+        .toolbar-btn:hover {
+            background: #e7e7e7;
+        }
+
+        .toolbar-btn.active {
+            background: #0078d4;
+            color: white;
+            border-color: #0078d4;
+        }
+
+        .toolbar-select {
+            padding: 6px;
+            border: 1px solid #d0d0d0;
+            border-radius: 2px;
+            font-size: 12px;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .color-picker-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .color-picker-btn {
+            padding: 6px 10px;
+            border: 1px solid #d0d0d0;
+            border-radius: 2px;
+            background: #fff;
+            cursor: pointer;
+            font-size: 12px;
+            width: 30px;
+            height: 30px;
+        }
+
+        .color-palette {
+            position: absolute;
+            background: white;
+            border: 1px solid #ccc;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            display: none;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 2px;
+            padding: 6px;
+            z-index: 100;
+            top: 100%;
+            left: 0;
+        }
+
+        .color-palette.show {
+            display: grid;
+        }
+
+        .color-swatch {
+            width: 20px;
+            height: 20px;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            border-radius: 2px;
+        }
+
+        .color-swatch:hover {
+            border: 2px solid #333;
+        }
+
+        /* Name Box & Formula Bar */
+        .formula-bar {
+            background: #fff;
+            border-bottom: 1px solid #d0d0d0;
+            display: flex;
+            align-items: center;
+            padding: 6px;
+            gap: 8px;
+        }
+
+        .name-box {
+            padding: 4px 6px;
+            border: 1px solid #d0d0d0;
+            border-radius: 2px;
+            width: 80px;
+            font-size: 12px;
+        }
+
+        .formula-input {
+            flex: 1;
+            padding: 4px 6px;
+            border: 1px solid #d0d0d0;
+            border-radius: 2px;
+            font-size: 12px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .fx-label {
+            font-weight: bold;
+            color: #333;
+            font-size: 12px;
+        }
+
+        /* Spreadsheet Container */
+        .spreadsheet-container {
+            flex: 1;
+            overflow: auto;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .handsontable {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Status Bar */
+        .status-bar {
+            background: #f0f0f0;
+            border-top: 1px solid #d0d0d0;
+            padding: 4px 8px;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-bar-item {
+            padding: 0 8px;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            display: none;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal.show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            border-radius: 4px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-header {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 8px;
+        }
+
+        .modal-body {
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 6px;
+            border: 1px solid #d0d0d0;
+            border-radius: 2px;
+            font-size: 12px;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        .btn-primary {
+            background: #0078d4;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 2px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .btn-primary:hover {
+            background: #005a9e;
+        }
+
+        .btn-secondary {
+            background: #e7e7e7;
+            color: #333;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 2px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        /* Sheet Tabs */
+        .sheet-tabs {
+            background: #f0f0f0;
+            border-top: 1px solid #d0d0d0;
+            border-bottom: 1px solid #d0d0d0;
+            display: flex;
+            gap: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        .sheet-tab {
+            padding: 6px 12px;
+            cursor: pointer;
+            border: 1px solid #d0d0d0;
+            border-radius: 2px 2px 0 0;
+            background: #e7e7e7;
+            margin-right: 2px;
+            font-size: 12px;
+            border-bottom: 2px solid #d0d0d0;
+        }
+
+        .sheet-tab.active {
+            background: #fff;
+            border-bottom: 2px solid #0078d4;
+        }
+
+        .sheet-tab:hover {
+            background: #f0f0f0;
+        }
+
+        .sheet-tab .close-btn {
+            margin-left: 6px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .sheet-tab .close-btn:hover {
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <!-- Menu Bar -->
+    <div class="menu-bar">
+        <div class="menu-item" data-menu="file">
+            Fichier
+            <div class="submenu">
+                <div class="submenu-item" id="new-file">Nouveau</div>
+                <div class="submenu-item" id="open-file">Ouvrir</div>
+                <div class="submenu-item" id="save-file">Enregistrer</div>
+                <div class="submenu-item" id="save-as-file">Enregistrer sous...</div>
+                <div class="submenu-item separator"></div>
+                <div class="submenu-item" id="export-csv">Exporter en CSV</div>
+                <div class="submenu-item" id="export-json">Exporter en JSON</div>
+                <div class="submenu-item separator"></div>
+                <div class="submenu-item" id="close-file">Fermer</div>
+            </div>
+        </div>
+
+        <div class="menu-item" data-menu="home">
+            Accueil
+            <div class="submenu">
+                <div class="submenu-item" id="cut-menu">Couper</div>
+                <div class="submenu-item" id="copy-menu">Copier</div>
+                <div class="submenu-item" id="paste-menu">Coller</div>
+                <div class="submenu-item separator"></div>
+                <div class="submenu-item" id="clear-cells">Effacer le contenu</div>
+                <div class="submenu-item" id="delete-cells">Supprimer des cellules</div>
+                <div class="submenu-item separator"></div>
+                <div class="submenu-item" id="format-cells">Format des cellules...</div>
+            </div>
+        </div>
+
+        <div class="menu-item" data-menu="insert">
+            Insertion
+            <div class="submenu">
+                <div class="submenu-item" id="insert-rows">Insérer des lignes</div>
+                <div class="submenu-item" id="insert-cols">Insérer des colonnes</div>
+                <div class="submenu-item separator"></div>
+                <div class="submenu-item" id="insert-chart">Insérer un graphique</div>
+                <div class="submenu-item" id="insert-image">Insérer une image</div>
+                <div class="submenu-item separator"></div>
+                <div class="submenu-item" id="insert-comment">Insérer un commentaire</div>
+            </div>
+        </div>
+
+        <div class="menu-item" data-menu="data">
+            Données
+            <div class="submenu">
+                <div class="submenu-item" id="sort-asc">Tri croissant</div>
+                <div class="submenu-item" id="sort-desc">Tri décroissant</div>
+                <div class="submenu-item separator"></div>
+                <div class="submenu-item" id="filter">Filtre automatique</div>
+                <div class="submenu-item separator"></div>
+                <div class="submenu-item" id="validation">Validation des données...</div>
+                <div class="submenu-item" id="subtotal">Sous-total...</div>
+            </div>
+        </div>
+
+        <div class="menu-item" data-menu="format">
+            Mise en forme
+            <div class="submenu">
+                <div class="submenu-item" id="format-number">Format nombre</div>
+                <div class="submenu-item" id="format-currency">Format devise</div>
+                <div class="submenu-item" id="format-percent">Format pourcentage</div>
+                <div class="submenu-item separator"></div>
+                <div class="submenu-item" id="align-left">Aligner à gauche</div>
+                <div class="submenu-item" id="align-center">Centrer</div>
+                <div class="submenu-item" id="align-right">Aligner à droite</div>
+            </div>
+        </div>
+
+        <div class="menu-item" data-menu="review">
+            Révision
+            <div class="submenu">
+                <div class="submenu-item" id="spell-check">Vérificateur orthographique</div>
+                <div class="submenu-item" id="protect-sheet">Protéger la feuille</div>
+                <div class="submenu-item" id="track-changes">Suivi des modifications</div>
+            </div>
+        </div>
+
+        <div class="menu-item" data-menu="help">
+            ?
+            <div class="submenu">
+                <div class="submenu-item" id="about">À propos</div>
+                <div class="submenu-item" id="help">Aide</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+        <!-- Clipboard -->
+        <div class="toolbar-group">
+            <button class="toolbar-btn" id="cut-btn" title="Couper">✂️</button>
+            <button class="toolbar-btn" id="copy-btn" title="Copier">📋</button>
+            <button class="toolbar-btn" id="paste-btn" title="Coller">📥</button>
+        </div>
+
+        <!-- Undo/Redo -->
+        <div class="toolbar-group">
+            <button class="toolbar-btn" id="undo-btn" title="Annuler">↶</button>
+            <button class="toolbar-btn" id="redo-btn" title="Rétablir">↷</button>
+        </div>
+
+        <!-- Font -->
+        <div class="toolbar-group">
+            <select id="font-select" class="toolbar-select">
+                <option value="Arial">Arial</option>
+                <option value="Calibri">Calibri</option>
+                <option value="Times New Roman">Times New Roman</option>
+                <option value="Courier New">Courier New</option>
+                <option value="Georgia">Georgia</option>
+            </select>
+            <select id="font-size-select" class="toolbar-select">
+                <option value="8">8</option>
+                <option value="10">10</option>
+                <option value="11" selected>11</option>
+                <option value="12">12</option>
+                <option value="14">14</option>
+                <option value="16">16</option>
+                <option value="18">18</option>
+                <option value="20">20</option>
+            </select>
+        </div>
+
+        <!-- Font Style -->
+        <div class="toolbar-group">
+            <button class="toolbar-btn" id="bold-btn" title="Gras"><strong>B</strong></button>
+            <button class="toolbar-btn" id="italic-btn" title="Italique"><em>I</em></button>
+            <button class="toolbar-btn" id="underline-btn" title="Souligné"><u>U</u></button>
+            <button class="toolbar-btn" id="strikethrough-btn" title="Barré"><s>S</s></button>
+        </div>
+
+        <!-- Colors -->
+        <div class="toolbar-group">
+            <div class="color-picker-container">
+                <button class="color-picker-btn" id="font-color-btn" title="Couleur de police" style="background: #000; color: white;">A</button>
+                <div class="color-palette" id="font-color-palette"></div>
+            </div>
+            <div class="color-picker-container">
+                <button class="color-picker-btn" id="bg-color-btn" title="Couleur de fond" style="background: #ffff00;">🎨</button>
+                <div class="color-palette" id="bg-color-palette"></div>
+            </div>
+        </div>
+
+        <!-- Borders & Fill -->
+        <div class="toolbar-group">
+            <button class="toolbar-btn" id="borders-btn" title="Bordures">⬜</button>
+            <button class="toolbar-btn" id="merge-cells-btn" title="Fusionner les cellules">🔗</button>
+        </div>
+
+        <!-- Alignment -->
+        <div class="toolbar-group">
+            <button class="toolbar-btn" id="align-left-btn" title="Aligner à gauche">⬅</button>
+            <button class="toolbar-btn" id="align-center-btn" title="Centrer">⬆️</button>
+            <button class="toolbar-btn" id="align-right-btn" title="Aligner à droite">➡️</button>
+        </div>
+
+        <!-- Number Format -->
+        <div class="toolbar-group">
+            <select id="number-format" class="toolbar-select">
+                <option value="">Général</option>
+                <option value="0">Nombre</option>
+                <option value="0.00">Décimal</option>
+                <option value="0%">Pourcentage</option>
+                <option value="$#,##0.00">Devise</option>
+                <option value="0.00E+00">Scientifique</option>
+            </select>
+        </div>
+
+        <!-- Decrease/Increase Decimals -->
+        <div class="toolbar-group">
+            <button class="toolbar-btn" id="decrease-decimals" title="Réduire les décimales">.0</button>
+            <button class="toolbar-btn" id="increase-decimals" title="Augmenter les décimales">.00</button>
+        </div>
+
+        <!-- Search -->
+        <div class="toolbar-group">
+            <input type="text" id="search-input" placeholder="Rechercher..." style="padding: 6px; border: 1px solid #d0d0d0; border-radius: 2px; width: 200px;">
+            <button class="toolbar-btn" id="search-btn" title="Rechercher">🔍</button>
+            <button class="toolbar-btn" id="replace-btn" title="Rechercher & remplacer">🔄</button>
+        </div>
+
+        <!-- Freeze Panes -->
+        <div class="toolbar-group">
+            <button class="toolbar-btn" id="freeze-panes" title="Figer les volets">❄️</button>
+        </div>
+    </div>
+
+    <!-- Formula Bar -->
+    <div class="formula-bar">
+        <input type="text" id="name-box" class="name-box" placeholder="A1" readonly>
+        <span class="fx-label">ƒx</span>
+        <input type="text" id="formula-input" class="formula-input" placeholder="Entrez une formule ou une valeur">
+    </div>
+
+    <!-- Sheet Tabs -->
+    <div class="sheet-tabs">
+        <div class="sheet-tab active" data-sheet="0">Feuille1</div>
+        <button class="toolbar-btn" id="add-sheet" title="Ajouter une feuille">+</button>
+    </div>
+
+    <!-- Spreadsheet -->
+    <div class="spreadsheet-container">
+        <div id="hot-container"></div>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+        <div class="status-bar-item">Prêt</div>
+        <div class="status-bar-item" id="selection-info">Sélection: 1 cellule</div>
+        <div class="status-bar-item" id="status-stats">Somme: 0</div>
+    </div>
+
+    <!-- Modals -->
+    <div id="format-cells-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">Format des cellules</div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Nombre</label>
+                    <input type="number" id="format-decimal" placeholder="Décimales" value="2">
+                </div>
+                <div class="form-group">
+                    <label>Couleur de police</label>
+                    <input type="color" id="format-font-color" value="#000000">
+                </div>
+                <div class="form-group">
+                    <label>Couleur de fond</label>
+                    <input type="color" id="format-bg-color" value="#ffffff">
+                </div>
+                <div class="form-group">
+                    <label>Alignement horizontal</label>
+                    <select id="format-align-h">
+                        <option value="left">Gauche</option>
+                        <option value="center">Centre</option>
+                        <option value="right">Droite</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('format-cells-modal')">Annuler</button>
+                <button class="btn-primary" onclick="applyFormatCells()">Appliquer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="chart-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">Insérer un graphique</div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Type de graphique</label>
+                    <select id="chart-type">
+                        <option value="bar">Colonnes</option>
+                        <option value="line">Courbe</option>
+                        <option value="pie">Secteurs</option>
+                        <option value="doughnut">Anneau</option>
+                        <option value="radar">Radar</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Titre</label>
+                    <input type="text" id="chart-title" placeholder="Titre du graphique">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('chart-modal')">Annuler</button>
+                <button class="btn-primary" onclick="insertChart()">Insérer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="validation-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">Validation des données</div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Autoriser</label>
+                    <select id="validation-type">
+                        <option value="all">N'importe quelle valeur</option>
+                        <option value="number">Nombre</option>
+                        <option value="list">Liste</option>
+                        <option value="date">Date</option>
+                        <option value="time">Heure</option>
+                        <option value="text_length">Longueur du texte</option>
+                        <option value="custom">Personnalisé</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Données</label>
+                    <input type="text" id="validation-data" placeholder="Valeurs séparées par des virgules">
+                </div>
+                <div class="form-group">
+                    <label>Message d'erreur</label>
+                    <textarea id="validation-message" placeholder="Message affiché en cas d'erreur"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('validation-modal')">Annuler</button>
+                <button class="btn-primary" onclick="applyValidation()">Appliquer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Handsontable JS -->
+    <script src="https://cdn.jsdelivr.net/npm/handsontable@latest/dist/handsontable.full.min.js"></script>
+    
+    <!-- HyperFormula for formulas -->
+    <script src="https://cdn.jsdelivr.net/npm/hyperformula@latest/dist/hyperformula.full.min.js"></script>
+
+    <!-- Main Application -->
+    <script src="/toolbar-excel-complete.js"></script>
+</body>
+</html>

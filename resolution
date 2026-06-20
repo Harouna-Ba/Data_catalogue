@@ -1,0 +1,29 @@
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+
+
+source ~/.bashrc
+
+
+nvm install 20
+nvm use 20
+
+node -v
+npm -v
+
+
+
+npm install
+npm run dev
+
+
+
+** conflit
+npm uninstall react-leaflet @react-leaflet/core
+
+npm install react-leaflet@4.2.1 leaflet
+
+npm install -D @types/leaflet
+
+rm -rf node_modules package-lock.json
+
+npm install
